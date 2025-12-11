@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-5">
+
+<div class="card mb-3">
+<div class="card-body">
+<h5>Create User</h5>
+<form method="POST" action="/create_user">
+<input class="form-control mb-2" name="name" placeholder="Name" required>
+<input class="form-control mb-2" name="age" placeholder="Age" required>
+<button class="btn btn-success w-100">Create</button>
+</form>
+</div>
+</div>
+
+<div class="card mb-3">
+<div class="card-body">
+<h5>Find User</h5>
+<form method="POST" action="/get_user">
+<input class="form-control mb-2" name="user_id" placeholder="User ID" required>
+<button class="btn btn-primary w-100">Search</button>
+</form>
+</div>
+</div>
+
+<div class="card mb-3">
+<div class="card-body">
+<h5>Delete User</h5>
+<form method="POST" action="/delete_user">
+<input class="form-control mb-2" name="user_id" placeholder="User ID" required>
+<button class="btn btn-danger w-100">Delete</button>
+</form>
+</div>
+</div>
+
+</div>
+
+
+<div class="col-md-7">
+
+<div class="card mb-3">
+<div class="card-body">
+<h5>Add Run</h5>
+<form method="POST" action="/add_run">
+<input class="form-control mb-2" name="user_id" placeholder="User ID" required>
+<div class="row">
+<div class="col"><input class="form-control mb-2" name="date" placeholder="Date" required></div>
+<div class="col"><input class="form-control mb-2" name="time" placeholder="Time" required></div>
+<div class="col"><input class="form-control mb-2" name="distance" placeholder="Distance" required></div>
+</div>
+<button class="btn btn-success w-100">Add Run</button>
+</form>
+</div>
+</div>
+
+<div class="card mb-3">
+<div class="card-body">
+<h5>View Runs</h5>
+<form method="POST" action="/list_runs">
+<input class="form-control mb-2" name="user_id" placeholder="User ID" required>
+<button class="btn btn-info w-100">Load Runs</button>
+</form>
+</div>
+</div>
+
+<div class="text-center">
+<a href="/users" class="btn btn-secondary w-100">View All Users</a>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
