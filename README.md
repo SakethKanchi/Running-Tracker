@@ -1,107 +1,53 @@
-#  Running Tracker 
+<img src="docs/banner.webp" alt="Running Tracker banner">
 
-#### By: Saketh Reddy Kanchi (skanchi2@stevens.edu)
-#### GitHub Repository: https://github.com/SakethKanchi/CS515-Project.git
-This project is a RESTful API and web-based running tracker system built with Python and Flask.
+# Running Tracker
 
-The project consists of two services:
-- Backend REST API (app.py)
-- Front-end Web Dashboard (ui.py)
-- Unified launcher (main.py)
+A CS515 course project with a Flask REST API and a web dashboard for managing users and recording runs.
 
----
+![Dashboard with forms for managing users and their runs](docs/dashboard.png)
+
+![All Users view showing an example user returned by the API](docs/users.png)
 
 ## Features
 
-### API Capabilities
-- Register users
-- Retrieve users by ID
-- Delete users
-- List all users
-- Add run data
-- List a user's runs
-- Health check endpoint
+- Register, list, look up, and delete users.
+- Record a run with a date, time, and distance, then view a user's run history.
+- Check the API with `GET /health`.
 
-### Web Dashboard
-- Add users visually
-- Search users by ID
-- Delete users
-- Add new runs
-- View run history
-- Display all users
-- Bootstrap-powered interface
+## How it works
 
----
+The dashboard sends requests to the API and displays the responses. The API assigns each user a UUID, which the dashboard uses to look up users and runs.
 
-## Project Structure
+| Method | API route | Action |
+| --- | --- | --- |
+| `POST` | `/user` | Register a user with `name` and `age` |
+| `GET` | `/users` | List users |
+| `GET`, `DELETE` | `/user/<user_id>` | Look up or delete a user |
+| `PUT`, `GET` | `/runs/<user_id>` | Add a run or list a user's runs |
+| `GET` | `/health` | Check the API |
+
+## Run it
+
+From the repository root, with [uv](https://docs.astral.sh/uv/) installed:
+
+```sh
+uv venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python main.py
 ```
-📁
-├── app.py
-├── ui.py
-├── main.py
-├── requirements.txt
-├── README.md
-└── templates
-    ├── base.html
-    ├── dashboard.html
-    └── result.html
-```
----
 
-#### Installation
+Open the dashboard at <http://127.0.0.1:8000>. The API is at <http://127.0.0.1:5000>.
 
-Install dependencies:
-`pip install -r requirements.txt`
+## Project structure
 
----
+- `app.py`: REST endpoints and in-memory data.
+- `ui.py` and `templates/`: dashboard routes and HTML templates.
+- `main.py`: local launcher for both services.
 
-## Running the App
+## Limits
 
-Start everything at once:
-`python main.py`
+All user and run data lives in memory and is lost when the API restarts. The API has no authentication and the launcher starts development servers. Run it locally only.
 
-Start individually:
-```
-API:
-python app.py
+## Credits
 
-UI:
-python ui.py
-```
----
-
-## Access URLs
-
-API: http://127.0.0.1:5000  
-UI: http://127.0.0.1:8000
-
----
-
-## API Endpoints
-
-POST /user  
-GET /user/<user_id>  
-DELETE /user/<user_id>  
-GET /users  
-PUT /runs/<user_id>  
-GET /runs/<user_id>  
-GET /health
-
----
-
-## Issues & Challenges
-#### 1. Handling In-Memory Storage
-`Initially, some operations attempted to modify lists/dicts that had not been initialized for new users.`
-- Fixed by adding checks and initializing run lists when creating a user.
-
-#### 2. Cross-Service Communication
-`The UI sometimes failed to reach the API when run separately.`
-- Resolved by ensuring both services use consistent `host/port` values and handling connection exceptions.
-
-#### 3. Template Rendering Bugs
-`Some pages returned blank screens due to missing template variables.`
-- Corrected by passing all required parameters to `render_template()`.
-
-####  4. CORS / Port Confusion During Development
-`Because API and UI run on different ports, requests occasionally broke.`
-- Fixed by using absolute URLs `(http://127.0.0.1:5000/...)` inside `ui.py`.
+CS515 course project by Saketh Reddy Kanchi.
