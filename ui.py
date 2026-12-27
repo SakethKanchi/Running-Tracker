@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template, redirect
+from flask import Flask, render_template, request
 import requests
 
 API_BASE = "http://127.0.0.1:5000"
